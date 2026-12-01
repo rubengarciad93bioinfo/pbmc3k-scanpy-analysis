@@ -1,0 +1,9 @@
+cluster,cell_type,supporting_markers
+0,Cytotoxic CD8-like T cells,"CD3D, CD8A, CD8B, CCL5, GZMK"
+1,B cells,"CD79A, MS4A1, CD79B, TCL1A"
+2,CD4-like T cells,"CD3D, CD3E, IL7R, LTB"
+3,Classical monocytes,"CD14, S100A8, S100A9, FCN1"
+4,NK cells,"GNLY, GZMB, PRF1, KLRD1"
+5,FCGR3A+ monocytes,"FCGR3A, MS4A7, CDKN1C"
+6,Dendritic cells (cDC2-like),"FCER1A, CD1C, CLEC10A, SERPINF1"
+7,Platelets,"ITGA2B, GP9, PPBP, PF4, GNG11"

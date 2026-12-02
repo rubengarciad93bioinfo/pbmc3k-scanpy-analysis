@@ -6,7 +6,17 @@ channels:
 dependencies:
   - python=3.12
   - scanpy=1.12.4
+  - anndata=0.13.4
+  - numpy=2.5.5
+  - pandas=3.1.2
+  - scipy=1.18.1
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - umap-learn
   - python-igraph
   - leidenalg
+  - h5py
   - jupyterlab
   - ipykernel
+  - nbconvert

@@ -47,7 +47,13 @@
       <article class="panel table-panel"><h3>Annotation evidence</h3><p class="muted">Putative cell identities at Leiden resolution 0.6. Click a marker to explore its expression.</p><div class="table-scroll"><table><thead><tr><th>Cluster</th><th>Cell identity</th><th>Cells</th><th>Supporting markers</th></tr></thead><tbody id="annotation-table"></tbody></table></div></article>
     </section>
     <section id="validation" class="section"><div class="section-head"><div><p class="eyebrow">03 / VALIDATE</p><h2>Quality & robustness</h2></div><p>Key analysis decisions are supported by quantitative diagnostics rather than by UMAP appearance alone.</p></div>
-      <div class="validation-summary"><article class="panel"><span class="eyebrow">QUALITY CONTROL</span><strong>97.70%</strong><p>2,638 of 2,700 original barcodes retained. Filter: ≥200 and &lt;2,500 detected genes; &lt;5% mitochondrial counts, before gene filtering.</p></article><article class="panel"><span class="eyebrow">CLUSTERING SENSITIVITY</span><strong>0.9634 ARI</strong><p>Removing PC4 preserved the eight-community partition to a high degree at resolution 0.6. This is a targeted sensitivity check, not general proof of robustness.</p></article></div>
+      <div class="validation-summary"><article class="panel"><span class="eyebrow">QUALITY CONTROL</span><strong>97.70%</strong><p>2,638 of 2,700 original barcodes retained. Filter: ≥200 and &lt;2,500 detected genes; &lt;5% mitochondrial counts, before gene filtering.</p></article><article class="panel"><span class="eyebrow">CLUSTERING SENSITIVITY</span><strong>0.9634 ARI</strong><p>Removing PC4 preserved the eight-community partition to a high degree at resolution 0.6. This is a targeted sensitivity check, not general proof of robustness.</p></article>
+        <article class="panel">
+          <span class="eyebrow">COMPUTATIONAL REPRODUCIBILITY</span>
+          <strong>1.0000 ARI</strong>
+          <p>Full notebook re-execution in a separate Git worktree using the existing Conda environment reproduced all 2,638 cell barcodes, the Leiden 0.6 partition and 100% of cell-type annotations. Dashboard data were successfully regenerated.</p>
+        </article>
+      </div>
       <div class="figure-grid">
         <figure class="panel"><a href="assets/03_qc_filtering.png"><img src="assets/03_qc_filtering.png" alt="QC thresholds and retained or excluded cells" loading="lazy"></a><figcaption><strong>Cell-level filtering</strong><p>62 cells excluded using predefined and distribution-checked thresholds.</p></figcaption></figure>
         <figure class="panel"><a href="assets/05_pca_explained_variance.png"><img src="assets/05_pca_explained_variance.png" alt="PCA scree plot and cumulative explained variance" loading="lazy"></a><figcaption><strong>PCA diagnostics</strong><p>30 of 50 calculated components used in the neighborhood graph.</p></figcaption></figure>

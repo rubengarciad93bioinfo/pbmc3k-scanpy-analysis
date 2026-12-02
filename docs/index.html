@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive, reproducible single-cell transcriptomics case study of human PBMCs using Scanpy.">
+  <title>PBMC | Single-cell Explorer</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="shell nav-inner">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">◉</span> PBMC<span class="brand-sub"> / SINGLE-CELL EXPLORER</span></a>
+    <nav aria-label="Main navigation"><a href="#explorer">Explorer</a><a href="#evidence">Markers</a><a href="#validation">Validation</a><a href="#methods">Methods</a></nav>
+    <a class="repo-link" href="https://github.com/rubengarciad93bioinfo/pbmc3k-scanpy-analysis">GitHub ↗</a>
+  </div></header>
+  <main id="main" class="shell">
+    <section id="overview" class="hero">
+      <div class="hero-content"><p class="eyebrow">COMPUTATIONAL BIOLOGY / CASE STUDY 01</p>
+      <h1>Mapping cellular heterogeneity in human blood.</h1>
+      <p class="hero-desc">An exploratory, reproducible single-cell RNA-seq workflow identifying major immune and platelet-associated populations from the public 10x Genomics PBMC 3k dataset.</p>
+      <div class="tags"><span>Python</span><span>Scanpy</span><span>AnnData</span><span>scRNA-seq</span></div>
+      <div class="hero-actions"><a class="primary" href="#explorer">Explore the data ↓</a><a class="secondary" href="https://github.com/rubengarciad93bioinfo/pbmc3k-scanpy-analysis/blob/main/notebooks/01_pbmc3k_analysis.ipynb">View analysis notebook ↗</a></div></div>
+      <div class="hero-aside"><span>DATASET / HUMAN PBMC 3K</span><strong>From UMI counts<br>to cell identity.</strong><p>Single biological sample · hg19 reference · marker-based annotation</p><div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite">Loading analysis data…</p>
+    <section class="metrics" aria-label="Analysis summary">
+      <article><span>Cells retained</span><strong id="metric-cells">—</strong><small>After quality control</small></article>
+      <article><span>Annotated populations</span><strong id="metric-types">—</strong><small>Marker-based identities</small></article>
+      <article><span>Retained genes</span><strong id="metric-genes">—</strong><small><span id="metric-hvg">—</span> highly variable</small></article>
+      <article><span>PC4 sensitivity</span><strong>0.9634</strong><small>Adjusted Rand index · Leiden 0.6</small></article>
+    </section>
+    <section id="explorer" class="section">
+      <div class="section-head"><div><p class="eyebrow">01 / EXPLORE</p><h2>Cellular landscape</h2></div><p>Each point represents one retained cell. Explore the same UMAP coordinates by identity, gene expression or quality metrics.</p></div>
+      <div class="explorer-grid">
+        <article class="panel chart-panel"><div class="controls"><div class="control"><label for="mode">Color by</label><select id="mode"><option value="type">Cell type</option><option value="gene">Marker expression</option><option value="total_counts">Total UMI counts</option><option value="n_genes">Detected genes</option><option value="pct_mt">Mitochondrial fraction (%)</option><option value="leiden_06">Leiden 0.6</option><option value="leiden_08">Leiden 0.8</option></select></div><div class="control" id="gene-control" hidden><label for="gene">Marker gene</label><select id="gene"></select></div><div class="control"><label for="population">Highlight population</label><select id="population"><option value="all">All populations</option></select></div><button id="reset" type="button" class="outline">Reset view</button></div>
+          <div id="umap" class="plot umap" aria-label="Interactive UMAP plot"></div><p id="plot-note" class="note">Hover over a cell for its barcode and quality metrics. Click to inspect its cell-level data.</p></article>
+        <aside class="panel side-panel"><h3>Cell composition</h3><p class="muted">Select a population to highlight it on the UMAP.</p><div id="composition"></div><div class="cell-detail"><p class="eyebrow">CELL INSPECTOR</p><div id="cell-info" aria-live="polite">Click a point to view its cell-level data.</div></div></aside>
+      </div>
+    </section>
+    <section id="evidence" class="section">
+      <div class="section-head"><div><p class="eyebrow">02 / INTERPRET</p><h2>Biological evidence</h2></div><p>Canonical markers and cluster-enriched genes support the annotation. Dot size shows detection frequency; color shows mean log-normalized expression.</p></div>
+      <article class="panel chart-panel"><div class="controls"><div class="control"><label for="marker-group">Marker panel</label><select id="marker-group"><option value="all">All available markers</option></select></div><p class="muted inline-note">Hover for exact values; select a dot to explore the gene in UMAP.</p></div><div class="dot-scroll"><div id="dotplot" class="plot dotplot" aria-label="Interactive marker expression dot plot"></div></div><div class="size-key" aria-label="Dot size reference"><span>Cells with detected expression:</span><span><i style="--d:10px"></i>20%</span><span><i style="--d:16px"></i>50%</span><span><i style="--d:22px"></i>100%</span></div><p class="note">Mean expression includes all cells in the group. A zero is non-detection, not proof of biological absence. Color scale is shared across genes.</p></article>
+      <div class="findings-grid"><article class="panel finding"><p class="eyebrow">RARE POPULATIONS</p><h3>Dendritic and platelet-associated profiles</h3><p>FCER1A, CD1C and CLEC10A support a cDC2-like annotation. PPBP, PF4, ITGA2B and GP9 support a platelet-associated identity.</p><div class="finding-number"><strong id="rare-dc">—</strong> dendritic cells <span>·</span> <strong id="rare-platelets">—</strong> platelets</div><button class="outline gene-jump" data-gene="PPBP">Explore PPBP ↗</button></article><article class="panel finding"><p class="eyebrow">EXPLORATORY HETEROGENEITY</p><h3>CD4-like T-cell substructure</h3><p>Higher-resolution clustering reveals memory-like and naive-like expression patterns, but ribosomal expression and library complexity also differ. We retain the broader annotation.</p><button class="outline" id="show-resolution">Explore Leiden 0.8 ↗</button></article></div>
+      <article class="panel table-panel"><h3>Annotation evidence</h3><p class="muted">Putative cell identities at Leiden resolution 0.6. Click a marker to explore its expression.</p><div class="table-scroll"><table><thead><tr><th>Cluster</th><th>Cell identity</th><th>Cells</th><th>Supporting markers</th></tr></thead><tbody id="annotation-table"></tbody></table></div></article>
+    </section>
+    <section id="validation" class="section"><div class="section-head"><div><p class="eyebrow">03 / VALIDATE</p><h2>Quality & robustness</h2></div><p>Key analysis decisions are supported by quantitative diagnostics rather than by UMAP appearance alone.</p></div>
+      <div class="validation-summary"><article class="panel"><span class="eyebrow">QUALITY CONTROL</span><strong>97.70%</strong><p>2,638 of 2,700 original barcodes retained. Filter: ≥200 and &lt;2,500 detected genes; &lt;5% mitochondrial counts, before gene filtering.</p></article><article class="panel"><span class="eyebrow">CLUSTERING SENSITIVITY</span><strong>0.9634 ARI</strong><p>Removing PC4 preserved the eight-community partition to a high degree at resolution 0.6. This is a targeted sensitivity check, not general proof of robustness.</p></article></div>
+      <div class="figure-grid">
+        <figure class="panel"><a href="assets/03_qc_filtering.png"><img src="assets/03_qc_filtering.png" alt="QC thresholds and retained or excluded cells" loading="lazy"></a><figcaption><strong>Cell-level filtering</strong><p>62 cells excluded using predefined and distribution-checked thresholds.</p></figcaption></figure>
+        <figure class="panel"><a href="assets/05_pca_explained_variance.png"><img src="assets/05_pca_explained_variance.png" alt="PCA scree plot and cumulative explained variance" loading="lazy"></a><figcaption><strong>PCA diagnostics</strong><p>30 of 50 calculated components used in the neighborhood graph.</p></figcaption></figure>
+        <figure class="panel"><a href="assets/10_leiden_resolution_comparison.png"><img src="assets/10_leiden_resolution_comparison.png" alt="UMAP with Leiden partitions at three resolutions" loading="lazy"></a><figcaption><strong>Resolution comparison</strong><p>6, 8 and 9 communities at resolutions 0.4, 0.6 and 0.8.</p></figcaption></figure>
+        <figure class="panel"><a href="assets/12_pc4_clustering_sensitivity.png"><img src="assets/12_pc4_clustering_sensitivity.png" alt="Contingency matrix comparing clusters with and without PC4" loading="lazy"></a><figcaption><strong>PC4 sensitivity</strong><p>Library-complexity-associated component retained in the primary representation.</p></figcaption></figure>
+        <figure class="panel"><a href="assets/13_cluster_quality_metrics.png"><img src="assets/13_cluster_quality_metrics.png" alt="Distributions of QC metrics by cluster" loading="lazy"></a><figcaption><strong>Cluster-level QC</strong><p>Rare communities show distinct library complexity profiles.</p></figcaption></figure>
+        <figure class="panel"><a href="assets/16_candidate_tcell_comparison.png"><img src="assets/16_candidate_tcell_comparison.png" alt="Marker expression comparison between candidate T cell communities" loading="lazy"></a><figcaption><strong>T-cell substructure</strong><p>Higher-resolution identities remain exploratory.</p></figcaption></figure>
+      </div>
+    </section>
+    <section id="methods" class="section"><div class="section-head"><div><p class="eyebrow">04 / REPRODUCE</p><h2>Methods & limitations</h2></div><p>From the original filtered count matrix to reusable, annotated single-cell data.</p></div><div class="panel methodology"><div class="pipeline"><span>10x counts</span><span>QC</span><span>Normalize + log1p</span><span>2,000 HVGs</span><span>30 PCs</span><span>15 neighbors</span><span>Leiden + UMAP</span><span>Annotation</span></div><div class="method-grid"><div><h3>Reproducible workflow</h3><p>Scanpy 1.12.4 · Python 3.12 · seed 42. Library-size normalization to 10,000, dispersion-based Seurat HVGs, centered PCA without variance scaling or covariate regression, Euclidean neighborhood graph, and Wilcoxon marker ranking. Original counts are retained in AnnData.</p><a href="https://github.com/rubengarciad93bioinfo/pbmc3k-scanpy-analysis/blob/main/notebooks/01_pbmc3k_analysis.ipynb">Read the notebook ↗</a><br><a href="https://github.com/rubengarciad93bioinfo/pbmc3k-scanpy-analysis">Repository and environment ↗</a></div><div><h3>Scope and limitations</h3><p>One biological sample; marker-based annotations are putative, not independently validated. No dedicated doublet detection or ambient RNA correction. Marker statistics are exploratory and do not support population-level differential expression. Cell proportions refer only to retained barcodes. The explorer exposes a selected panel, not the full transcriptome.</p></div></div><div class="references"><h3>Data & references</h3><a href="https://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz">10x Genomics PBMC 3k input matrix ↗</a><a href="https://doi.org/10.1186/s13059-017-1382-0">Wolf et al. (2018), Scanpy ↗</a><a href="https://doi.org/10.1038/s41598-019-41695-z">Traag et al. (2019), Leiden ↗</a><a href="https://scanpy.readthedocs.io/">Scanpy documentation ↗</a></div></div></section>
+    <footer><span>PBMC / SINGLE-CELL EXPLORER · Reproducible computational biology portfolio</span><a href="https://github.com/rubengarciad93bioinfo/pbmc3k-scanpy-analysis">Source code ↗</a></footer>
+  </main>
+</body>
+</html>
